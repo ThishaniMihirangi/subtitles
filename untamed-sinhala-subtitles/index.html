@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f0c">
+  <meta name="description" content="Download Sinhala subtitles for all episodes of Untamed.">
+  <title>Untamed Sinhala Subtitles</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#episodes">Skip to episodes</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">
+      Untamed
+      <span lang="si">සිංහල උපසිරැසි</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#top" data-nav="top">Home</a>
+      <a href="#episodes" data-nav="episodes">Episodes</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/images/wilderness.svg" alt="">
+        <div class="hero-shade"></div>
+      </div>
+      <div class="hero-content wrap">
+        <p class="eyebrow" lang="si">සිංහල උපසිරැසි</p>
+        <h1 id="hero-title">Untamed</h1>
+        <p class="hero-sub">Sinhala Subtitles.</p>
+        <p class="hero-lead">Download Sinhala subtitles for all episodes of Untamed.</p>
+        <a class="button button-primary" href="#episodes">Explore Episodes</a>
+      </div>
+    </section>
+
+    <section class="section episodes" id="episodes" aria-labelledby="episodes-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Episodes</p>
+          <h2 id="episodes-title">Every episode, one subtitle file.</h2>
+          <p class="section-lead">Season 1 is listed below. Download a Sinhala subtitle when its status is Available.</p>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Available subtitles</dt>
+            <dd>
+              <span id="stat-available">–</span>
+              <span class="stat-note" id="stat-total"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Latest subtitle</dt>
+            <dd id="stat-latest">–</dd>
+          </div>
+        </dl>
+
+        <div class="toolbar">
+          <div class="search">
+            <label for="search">Search by episode number</label>
+            <input id="search" type="search" inputmode="numeric" placeholder="e.g. 4" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="filters" role="group" aria-label="Filter by subtitle availability">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="available" aria-pressed="false">Available</button>
+            <button type="button" data-filter="soon" aria-pressed="false">Coming Soon</button>
+          </div>
+        </div>
+
+        <p id="notice" class="notice" role="status" hidden></p>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="episode-groups">
+          <p class="loading">Loading episodes…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Sinhala subtitles for Untamed viewers.</h2>
+          <p>Untamed Sinhala Subtitles is a simple download page for the series Untamed. Each episode has its own Sinhala subtitle entry. When a file is ready, you can save the .srt and load it in your player. Nothing here requires an account.</p>
+        </div>
+        <ul class="about-points">
+          <li><span>Language</span><strong lang="si">සිංහල</strong></li>
+          <li><span>Format</span><strong>SRT · UTF-8</strong></li>
+          <li><span>Files</span><strong>One subtitle per episode</strong></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Untamed Sinhala Subtitles</strong> · <span lang="si">සිංහල උපසිරැසි</span></p>
+      <p>A fan-made subtitle page. Not affiliated with Netflix or the creators of Untamed.</p>
+    </div>
+  </footer>
+
+  <dialog id="episode-dialog" aria-labelledby="dialog-title"></dialog>
+
+  <noscript>
+    <p class="noscript">JavaScript is required to load the episode list.</p>
+  </noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

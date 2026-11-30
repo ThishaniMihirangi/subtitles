@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070b09"/>
+      <stop offset="42%" stop-color="#14241d"/>
+      <stop offset="100%" stop-color="#1c3128"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="#e7dcc4">
+    <circle cx="180" cy="90" r="1.2" opacity="0.8"/>
+    <circle cx="260" cy="150" r="1" opacity="0.5"/>
+    <circle cx="420" cy="70" r="1.1" opacity="0.7"/>
+    <circle cx="540" cy="130" r="0.9" opacity="0.45"/>
+    <circle cx="700" cy="60" r="1.2" opacity="0.75"/>
+    <circle cx="860" cy="110" r="1" opacity="0.5"/>
+    <circle cx="1020" cy="80" r="1.1" opacity="0.65"/>
+    <circle cx="1380" cy="100" r="1" opacity="0.55"/>
+    <circle cx="1500" cy="180" r="0.9" opacity="0.4"/>
+  </g>
+  <circle cx="1188" cy="148" r="48" fill="#efe6d2" opacity="0.92"/>
+  <circle cx="1208" cy="134" r="40" fill="#14241d" opacity="0.55"/>
+  <path fill="#243f36" d="M0 470 160 390 310 450 520 300 760 430 980 280 1200 400 1420 320 1600 410 1600 900 0 900Z"/>
+  <path fill="#1a332c" d="M0 540 200 450 390 520 610 400 860 530 1100 420 1320 520 1600 450 1600 900 0 900Z"/>
+  <path fill="#10241e" d="M860 760 930 470 990 430 1040 390 1100 430 1160 500 1210 470 1280 760Z"/>
+  <path fill="#132820" d="M0 650 180 560 340 620 520 540 740 650 960 560 1180 660 1400 580 1600 640 1600 900 0 900Z"/>
+  <path fill="#0c1b16" d="M0 740 140 670 280 710 460 640 680 740 900 660 1120 750 1340 670 1600 730 1600 900 0 900Z"/>
+  <ellipse cx="820" cy="700" rx="760" ry="90" fill="#d7e3d6" opacity="0.07"/>
+  <g fill="#07130f">
+    <polygon points="30,900 70,760 110,900"/>
+    <polygon points="70,900 112,700 154,900"/>
+    <polygon points="130,900 168,730 206,900"/>
+    <polygon points="190,900 236,680 282,900"/>
+    <polygon points="260,900 300,740 340,900"/>
+    <polygon points="330,900 378,690 426,900"/>
+    <polygon points="410,900 448,750 486,900"/>
+    <polygon points="470,900 520,670 570,900"/>
+    <polygon points="560,900 598,730 636,900"/>
+    <polygon points="630,900 678,700 726,900"/>
+    <polygon points="710,900 748,760 786,900"/>
+    <polygon points="780,900 830,680 880,900"/>
+    <polygon points="870,900 910,740 950,900"/>
+    <polygon points="1240,900 1288,710 1336,900"/>
+    <polygon points="1320,900 1368,660 1416,900"/>
+    <polygon points="1410,900 1452,730 1494,900"/>
+    <polygon points="1480,900 1534,690 1588,900"/>
+  </g>
+  <rect y="860" width="1600" height="40" fill="#0b0f0c"/>
+</svg>

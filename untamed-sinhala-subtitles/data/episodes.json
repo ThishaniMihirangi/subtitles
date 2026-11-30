@@ -1,0 +1,62 @@
+[
+  {
+    "season": 1,
+    "episode": 1,
+    "title": "A Celestial Event",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  },
+  {
+    "season": 1,
+    "episode": 2,
+    "title": "Jane Doe",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  },
+  {
+    "season": 1,
+    "episode": 3,
+    "title": "El-o'-win",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  },
+  {
+    "season": 1,
+    "episode": 4,
+    "title": "Gold Rush",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  },
+  {
+    "season": 1,
+    "episode": 5,
+    "title": "Terces",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  },
+  {
+    "season": 1,
+    "episode": 6,
+    "title": "All Trails Lead Here",
+    "language": "Sinhala",
+    "format": "SRT",
+    "available": false,
+    "filePath": null,
+    "updated": null
+  }
+]
