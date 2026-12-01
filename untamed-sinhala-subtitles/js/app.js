@@ -31,23 +31,7 @@ function pad(value) {
 }
 
 function episodeKey(episode) {
-  return `${episode.season}-${episode.episode}`;
-}
-
-function isEpisode(value) {
-  return Boolean(value)
-    && Number.isInteger(value.season)
-    && Number.isInteger(value.episode)
-    && value.season > 0
-    && value.episode > 0;
-}
-
-function isSafeSubtitlePath(filePath) {
-  if (typeof filePath !== "string") return false;
-  if (filePath.includes("..") || filePath.includes("\\") || filePath.startsWith("/") || filePath.includes("://")) {
-    return false;
-  }
-  return /^subtitles\/season-\d{2}\/episode-\d{2}\.srt$/.test(filePath);
+  return episode.id;
 }
 
 function markedAvailable(episode) {
@@ -83,6 +67,7 @@ function matchesQuery(episode, query) {
     return episode.episode === Number(normalized);
   }
   const haystack = [
+    episode.series || "",
     `episode ${episode.episode}`,
     `e${pad(episode.episode)}`,
     `s${pad(episode.season)}e${pad(episode.episode)}`,
@@ -150,7 +135,7 @@ function renderCard(episode) {
   return `
     <article class="episode-card">
       <button type="button" class="card-main" data-open="${key}">
-        <p class="card-kicker">Season ${episode.season} · Episode ${pad(episode.episode)}</p>
+        <p class="card-kicker">${escapeHtml(episode.series)} · Season ${episode.season} · Episode ${pad(episode.episode)}</p>
         <h3>${title}</h3>
         <p class="status ${statusClass}">${statusText}</p>
         <p class="card-meta">${format} · ${language}</p>
@@ -183,18 +168,25 @@ function renderEpisodes() {
     return;
   }
 
-  const seasons = new Map();
+  const series = new Map();
   for (const episode of episodes) {
+    if (!series.has(episode.series)) series.set(episode.series, new Map());
+    const seasons = series.get(episode.series);
     if (!seasons.has(episode.season)) seasons.set(episode.season, []);
     seasons.get(episode.season).push(episode);
   }
 
-  groupsEl.innerHTML = [...seasons.entries()].map(([season, items]) => `
-    <section class="season" aria-labelledby="season-${season}">
-      <h3 id="season-${season}">Season ${season}</h3>
-      <div class="episode-grid">
-        ${items.map(renderCard).join("")}
-      </div>
+  groupsEl.innerHTML = [...series.entries()].map(([name, seasons]) => `
+    <section class="series-group" aria-label="${escapeHtml(name)}">
+      <h3 class="series-title">${escapeHtml(name)}</h3>
+      ${[...seasons.entries()].map(([season, items]) => `
+        <section class="season" aria-label="Season ${season}">
+          <h4>Season ${season}</h4>
+          <div class="episode-grid">
+            ${items.map(renderCard).join("")}
+          </div>
+        </section>
+      `).join("")}
     </section>
   `).join("");
 }
@@ -215,7 +207,7 @@ function openDetails(episode) {
   dialog.innerHTML = `
     <div class="dialog-panel">
       <p class="eyebrow">Episode details</p>
-      <h2 id="dialog-title">Untamed</h2>
+      <h2 id="dialog-title">${escapeHtml(episode.series)}</h2>
       <p class="dialog-episode">Season ${episode.season} · Episode ${pad(episode.episode)}</p>
       ${title}
       <dl class="detail-list">
@@ -244,17 +236,14 @@ function openDetails(episode) {
 }
 
 function downloadName(episode) {
-  return `Untamed-S${pad(episode.season)}E${pad(episode.episode)}-Sinhala.srt`;
+  const series = episode.series.replace(/[^\p{L}\p{M}\p{N}-]+/gu, "-").replace(/^-|-$/g, "");
+  const language = (episode.language || "Sinhala").replace(/[^\p{L}\p{M}\p{N}-]+/gu, "-").replace(/^-|-$/g, "");
+  return `${series}-S${pad(episode.season)}E${pad(episode.episode)}-${language}.srt`;
 }
 
 async function downloadSubtitle(episode) {
-  if (!episode.available || !episode.filePath) {
+  if (!episode.available) {
     showMessage("This Sinhala subtitle is not available yet. Please check back soon.");
-    return;
-  }
-
-  if (!isSafeSubtitlePath(episode.filePath)) {
-    showMessage("This episode does not have a valid subtitle file yet.");
     return;
   }
 
@@ -262,9 +251,14 @@ async function downloadSubtitle(episode) {
   downloading = true;
 
   try {
-    const response = await fetch(episode.filePath);
+    const response = await fetch(`/api/subtitles/${encodeURIComponent(episode.id)}/download`);
     if (!response.ok) {
       showMessage("The subtitle file could not be found. Please try again later.");
+      return;
+    }
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/x-subrip")) {
+      showMessage("The subtitle API returned a webpage instead of a subtitle file. Start the Node server with npm start.");
       return;
     }
 
@@ -313,15 +307,21 @@ function syncHeader() {
 
 async function loadEpisodes() {
   try {
-    const response = await fetch("data/episodes.json");
-    if (!response.ok) throw new Error("missing");
+    const response = await fetch("/api/subtitles");
+    if (!response.ok) throw new Error("request failed");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("invalid");
-    state.episodes = data.filter(isEpisode);
+    state.episodes = data.filter((episode) => episode
+      && typeof episode.id === "string"
+      && typeof episode.series === "string"
+      && Number.isInteger(episode.season)
+      && Number.isInteger(episode.episode)
+      && episode.season > 0
+      && episode.episode > 0);
     state.loadError = "";
   } catch {
     state.episodes = [];
-    state.loadError = "The episode list could not be loaded. Open this site through a web server, then refresh the page.";
+    state.loadError = "The subtitle list could not be loaded. Please try again later.";
   }
   render();
 }

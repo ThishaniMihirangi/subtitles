@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Admin · Sinhala TV Subtitles</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <header class="site-header is-scrolled">
+    <a class="logo" href="index.html">
+      Sinhala Subtitles
+      <span lang="si">සිංහල උපසිරැසි</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Browse subtitles</a>
+    </nav>
+  </header>
+
+  <main class="wrap admin-main">
+    <p class="eyebrow">Administration</p>
+    <h1>Manage subtitles</h1>
+    <p class="section-lead">Upload subtitles and manage existing entries. Visitors can download published files without signing in.</p>
+
+    <p id="admin-status" class="notice admin-status" role="status" aria-live="polite" hidden></p>
+
+    <section id="login-panel" class="admin-panel" aria-labelledby="login-title">
+      <h2 id="login-title">Admin sign in</h2>
+      <form id="login-form" class="admin-form">
+        <label>
+          Username
+          <input name="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="upload-panel" class="admin-panel" aria-labelledby="upload-title" hidden>
+      <div class="admin-heading">
+        <h2 id="upload-title">Upload a subtitle</h2>
+        <button id="logout-button" class="button button-quiet" type="button">Sign out</button>
+      </div>
+      <p>Uploading an existing series, season, episode, and language replaces that subtitle file.</p>
+      <form id="upload-form" class="admin-form">
+        <label>
+          TV series
+          <input name="series" maxlength="80" required placeholder="e.g. Untamed">
+        </label>
+        <div class="form-grid">
+          <label>
+            Season
+            <input name="season" type="number" min="1" max="99" required>
+          </label>
+          <label>
+            Episode
+            <input name="episode" type="number" min="1" max="999" required>
+          </label>
+        </div>
+        <label>
+          Episode title <span class="field-note">(optional)</span>
+          <input name="title" maxlength="120">
+        </label>
+        <label>
+          Subtitle language
+          <input name="language" maxlength="40" value="Sinhala" required>
+        </label>
+        <label>
+          Subtitle file (.srt, up to 2 MB)
+          <input name="file" type="file" accept=".srt,application/x-subrip" required>
+        </label>
+        <button class="button button-primary" type="submit">Upload subtitle</button>
+      </form>
+    </section>
+
+    <section id="manage-panel" class="admin-panel" aria-labelledby="manage-title" hidden>
+      <div class="admin-heading">
+        <h2 id="manage-title">Existing subtitles</h2>
+        <button id="refresh-button" class="button button-quiet" type="button">Refresh list</button>
+      </div>
+      <div id="subtitle-list" class="admin-list">
+        <p class="loading">Loading subtitles…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
